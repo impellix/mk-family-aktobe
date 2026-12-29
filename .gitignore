@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.sqlite*
+node_modules/
+*.log
+*.zip
+portable.html
+dist/server/
+dist/.openai/
+cloudflared.exe
+
+jury-dist/

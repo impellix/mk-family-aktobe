@@ -1,0 +1,1 @@
+CREATE TABLE demo_ai_budget (id INTEGER PRIMARY KEY CHECK(id=1), utc_day INTEGER NOT NULL, calls INTEGER NOT NULL);

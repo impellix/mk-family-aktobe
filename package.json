@@ -1,0 +1,9 @@
+{
+ "name":"mk-family-aktobe",
+ "version":"37.0.0",
+ "private":true,
+ "type":"module",
+ "engines":{"node":">=22.13"},
+ "scripts":{"start":"node --env-file-if-exists=.env server.js","test":"node --test","portable":"node portable.js"},
+ "dependencies":{}
+}

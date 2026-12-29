@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru" data-engine="local"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MK Family · Помощник по меню</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="bar">
+<div class="logo"><svg viewBox="0 0 48 48" width="41" height="41" fill="currentColor"><path id="petal" d="M22 22C12 25-3 14 5 5S25 12 22 22"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/></svg>MK Family</div>
+<div id="town"></div><div class="grow"></div><div id="lang"></div><button id="desk"></button>
+</div></header>
+<main><section id="chat">
+<div class="heading"><div id="avatar"></div><div class="grow"><h2 id="assistant"></h2><button id="online" aria-haspopup="dialog"></button></div><button id="menu"></button><button class="plain" id="restart"></button><button id="mobile"></button></div>
+<div id="stream" role="log" aria-live="polite"></div>
+<div id="foot"><div id="chips"></div>
+<form id="composer"><input id="input" autocomplete="off" maxlength="400" required><button id="send" aria-label="Отправить"></button></form></div></section>
+<aside id="cart"></aside></main>
+<dialog id="popup"><div class="heading"><h2 id="title" class="grow"></h2><button class="plain" id="close" aria-label="Закрыть"></button></div><div id="body"></div></dialog>
+<div id="toast" role="alert" hidden></div><script type="module" src="app.js"></script></body></html>
