@@ -322,6 +322,7 @@ function applyInterpretation(c,s,x,turn,decision){
  return {candidate,reply:{text,choices:candidate.choices,groups:[],ticket:null}}
 }
 export function useTurn(c,s,x,turn,value,usable){
+ if(x.portionAndCart)return 'checked'
  const result=decodeTurn(value)
  if(!result&&turn.voice&&!turn.masked&&turn.voice.kind!=='talk'){
   // A malformed or unknown action is never executed. If the independent

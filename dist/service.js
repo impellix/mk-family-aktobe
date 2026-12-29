@@ -279,9 +279,11 @@ function platter(c,s,input,now){
 export function restaurantReply(c,s,input,now=nowAktobe()){
  // Disambiguate a portion question from a question about money.
  const follow=norm(input)
+ const addAndCheck=/(?:^| )(?:добавь|добавляй|закинь|положи|беру|берем|кос|косшы|косыныз|алайык|аламын|аламыз)(?: |$)/.test(follow)&&
+  !/(?:^| )(?:не|нет|жок|алма|коспа|если|егер|или|ли|можно|другой|баска|два|две|еки|пару|вместо|еще|тагы)(?: |$)|\d+ (?:шт|порци|с[эе]т|дана)/.test(follow)
  if(s.step==='offers'&&!s.cart.length&&s.offers.length===1&&s.offers[0].length===1&&!privateInput(input)&&
    /хватит|наедим|достаточно|жете ме|жетеди ме|жетер ме|тоямыз/.test(follow)&&
-   !/деньг|бюдж|цен|тенге|остат|акша|мын|аллерг|достав|жеткиз|диет|без |помен|добав|косшы/.test(follow)){
+   !/деньг|бюдж|цен|тенге|остат|акша|мын|аллерг|достав|жеткиз|диет|без |помен|коспа/.test(follow)){
   const [id,n]=s.offers[0][0],d=c.by[id],p=parse(input,s)
   const people=p.people>0?p.people:s.people
   if(people>0&&people<=99&&d.weight_g&&!p.budget&&!p.allergy&&!p.needsKitchen&&!p.topic&&!p.diets.length){
@@ -289,6 +291,16 @@ export function restaurantReply(c,s,input,now=nowAktobe()){
    s.k=k
    const grams=n*d.weight_g,avg=Math.round(grams/people)
    const text=k?grams+' г, '+people+' адамға бөлсек, әрқайсысына шамамен '+avg+' г.':grams+' г на '+people+' чел. — примерно по '+avg+' г.'
+   if(addAndCheck){
+    // A guest count in a portion question never multiplies the chosen item.
+    const next=structuredClone(s)
+    const picked=restaurantReply(c,next,k?'Нұсқа 1':'Вариант 1',now)
+    if(next.cart.length===1&&next.cart[0][0]===id&&next.cart[0][1]===n&&!picked.ticket&&!next.hold){
+     Object.assign(s,next,{k,people})
+     const detail=text+(k?' Толық тамақ ретінде аз болуы мүмкін.':' Для полноценного обеда этого может быть мало.')
+     return {...picked,text:detail+'\n'+picked.text,portionAndCart:true}
+    }
+   }
    return {text:text+(k?' Мәзірде адам саны көрсетілмеген.':' В меню не указано, на сколько человек рассчитано блюдо.'),portionFact:text,choices:s.choices||[],groups:[],ticket:null}
   }
  }
